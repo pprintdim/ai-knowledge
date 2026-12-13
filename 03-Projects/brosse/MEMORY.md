@@ -1,12 +1,31 @@
 # brosse — стан
 
+## 2026-12-13 (3) — AI-пошук, запуск Merchant/індексації (коміт 4273f1f)
+- `llms.txt` у корені, IndexNow-ключ `59d7fcfc91fd3c292021c062f31ccd18.txt` (подано 29 URL, 202). robots.txt закомічено бойовою версією (= robots-live.txt): блок «пускаємо всіх AI» прибрано — він ще й знімав для GPTBot/ClaudeBot заборони кошика/акаунта; тепер закриті лише GPTBot/CCBot/Bytespider, AI-пошук іде під `*`.
+- Merchant 5932635215: free-listings ENABLED, 6 товарів «Pending initial review», issues нема. GSC: sitemap перенадіслано 12-13 (8 warnings від старих обходів).
+- Відкрите (БД, чекає «ок»): «Доставка і оплата», «Умови», FAQ-блок (головна/про нас/товар) ще обіцяють самовивіз у Києві й банківський переказ, а в чекауті лише НП + накладений платіж; в умовах адреса «02094 … 15-Д» проти 02000 у Merchant.
+
+## 2026-12-13 (2) — Merchant, фід, чекаут (коміти f9f0061, 261efd9)
+- 2026-12-13 чистка (коміт 14c1c02): те саме, що в realchem (стокові модулі, Google Shopping, flat, klarna_fee, fraud); БД — DROP oc_googleshopping_*. Бекапи в backups/…/brosse.com.ua/.
+- Merchant 5932635215 (info.brosse): адреса вул. Якова Гніздовського, 15, Київ, 02000, підтримка +380731081212 / brosseinfo@mail.com; доставка НП 1–2+1–3 дні, 60 ₴, безкоштовно від 4000 ₴; повернення 14 днів. GCP 870109341593 зареєстрований у Merchant API. Data source 10804196231 (фід uk, щодня 07:00 Київ, лише FREE_LISTINGS) — 6/6 товарів. Зв'язка з Ads — productLinks (Ads API), бо services:propose дає precondition failed.
+- Фід google_base портовано з realchem; правка: мова з registry language_code, config_language не чіпати (від неї префікс /ru/). Категорія Google 1874. Крон root `# brosse-feed`.
+- Чекаут: валідатор як у групі (system/library/formguard.php, phone.php), БД: лише cod + НП (відділення/поштомат/курʼєр НП); free від 4000 ₴ лишено.
+- robots.txt у робочій теці має ЧУЖІ незакомічені зміни — не комітити/не деплоїти без власника.
+
+## 2026-12-13 — Google: GA4 + Ads + кампанія (коміт fe46817 у main)
+- Акаунт info.brosse@gmail.com; OAuth — secrets/google-brosse-oauth.json (GCP brosse-oauth = civil-tube-517411-d9 / 870109341593, Testing — краще Publish app, бо refresh протухає за 7 днів). ACCESS-NCG «Google — brosse»: BROSSE_ADS_DEVELOPER_TOKEN/CUSTOMER_ID/MCC_ID, GTM-N227266T (це тег Google від Ads, не контейнер GTM).
+- Ads: Brosse 878-905-9031 (UAH), MCC 990-404-1817. AW-18631516395, «Покупка (brosse.com.ua)» label Lm0kCMzHxcsdEOvBmbRF основна; GA4 generate_lead основна, GA4 purchase другорядна. Кампанія «Brosse — Пошук | Щітки» id 24633183829 PAUSED, 200 ₴/день, CPC≤15 ₴, 6 груп.
+- GA4: account 420255861, property 569512981, потік G-8WMKVBHLVM, зв'язаний з Ads. На сайті GA4 іде через «Дизайн → Скрипти та аналітика» (module_scripts_ga4, статус увімкнено); стокові analytics/* шапка навмисно не виводить. analytics_google_code теж = G-… (з нього advertise бере ID для purchase у GA4).
+- Код: стоковий Google Shopping (advertise/google) замінено легким gtag-модулем з realchem (адмінка uk/en/ru), 8 подій advertise_google; generate_lead з «купити в 1 клік» і контактів. БД бекап backups/…/brosse.com.ua/backup-db-20261213113605.sql.
+- Відкрите: Merchant Center + фід google_base (лише Merchant, як realchem); Search Console: /ru/ в індексі, решта чекає переобходу.
+
 ## 2026-10-13 — нульовий етап посадки ЗРОБЛЕНО
 - Макети PSD → `materials/Jpg/{1920,mob}` (sips; ImageMagick ці PSD не читає).
 - DNS-зона Hetzner (id 1642648): @, www, html → 46.224.100.254. Сайти в CloudPanel: `brosse.com.ua` (user `brosse`, PHP 8.3) і `html.brosse.com.ua` (user `htmlbrossecomua`), LE-сертифікати, замок `site-auth` на обох (логін brosse, пароль в ACCESS.md).
 - **Верстка**: гілка `html` (від `lovable`) — TanStack Start з `prerender` у vite.config.ts, 7 роутів у свої `index.html`; Lovable-асети (`/__l5e/assets-v1/...`, 30 МБ: відео, PNG щіток, шрифт) скачано й покладено в `public/`. Збірка `npm install && npm run build` → `.output/public`, деплой `brosse-html-deploy.sh sync --full`. Локально гілка живе у worktree `html/` (гітігнорований у main). robots на сабдомені — Disallow all.
 - **OpenCart**: `main` — orphan з чистого 3.0.3.9 + стартовий набір (brevo, дропдаун «Кеш», медіатека hydro-*, постери/мобільні відео, theme_settings), гейт `config_noindex` (meta + X-Robots-Tag, увімкнено), фікс втрати ключів при збереженні налаштувань, мови uk-ua (дефолт, пакет з autochemicals ери 3.0.3.1 — окремі ключі можуть бути сирі) + en-gb, валюта UAH, тема `brosse` = копія default (`config_theme=default`, `theme_default_directory=brosse`), лого `image/catalog/logo.svg` з верстки, стокові платіжки/доставки/фіди/демо вичищені. `install/` знято, `db.php` лише на сервері (gitignored), storage `/home/brosse/storage/` (vendor там же). Vhost домену з OpenCart-rewrite, `/system`, `/storage`, controller-теки — 403.
 - Адмінка `https://brosse.com.ua/admin/` (admin / ACCESS.md) — дашборд, налаштування, товари, мови, медіатека відкриваються без нотісів.
-- Граблі: у деплой-скрипті виключення треба якорити (`/db.php`), інакше rsync зрізав `system/library/db.php` і cli_install падав з «Class DB not found». Codex CLI досі недоступний (gpt-6-astra у конфігу).
+- Граблі: у деплой-скрипті виключення треба якорити (`/db.php`), інакше rsync зрізав `system/library/db.php` і cli_install падав з «Class DB not found».
 - Lovable-репо: гілка `lovable` ЛИШИЛАСЬ джерелом; `main` force-push-нуто під OpenCart — якщо Lovable був підключений до `main`, синк треба перевести на `lovable`.
 - Далі: порт верстки в тему `brosse` (hero/секції → модулі), товари/набори, мінімум натяжки (маска телефону, один клік, OTP-попап, ajax-пошук, тости), Brevo-ключ у `config_mail_parameter`.
 ## 2026-10-14…17 — верстка догнана до lovable
