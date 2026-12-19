@@ -230,9 +230,6 @@ curl -sk https://sto.pprintdim.com/login
 
 - git identity на цій машині не налаштована глобально (коміти йдуть з
   auto-detected `Dmitro <pprintdim@MacBook-Air-Dmitro.local>`).
-- Codex CLI (`npx @openai/codex exec ... -s workspace-write`) НЕ має
-  мережевого доступу — тільки для чистих локальних файл-трансформацій, НЕ
-  для SSH/деплою/БД. Записано в `~/.claude/CLAUDE.md`.
 - `resources/js` аліас `@/*` → `resources/js/*`.
 - `AppLayout` підключається через Inertia persistent layout
   (`Page.layout = (page) => <AppLayout>{page}</AppLayout>`), не

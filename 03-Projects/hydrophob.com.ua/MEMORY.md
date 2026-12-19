@@ -25,3 +25,5 @@
 - Незакомічений `TEST_MARKER_12345` у `hydrophob_product.php` замінено на задуманий `shortDescr()`.
 - seo_meta на лендінг НЕ ставимо (рішення користувача).
 - 2026-09-16: `storage` перенесено за межі веб-кореня → `/home/hydrophob/storage/` (у config.php і hp_panel/config.php абсолютний шлях). Стара тека видалена, ззовні 404, попередження в адмінці зникло.
+
+- 2026-12-13: сховище API (orders/cache/ratelimit) винесено з веб-кореня в `/home/hydrophob/api-storage` (JSON замовлень віддавався за прямим посиланням). `api/bootstrap.php` і `checkout/hydro_success.php` беруть цю теку, якщо вона є, інакше `api/storage` (локалка). Старі `.bak-domainswap` і `.orig` прибрано з проду й репо.

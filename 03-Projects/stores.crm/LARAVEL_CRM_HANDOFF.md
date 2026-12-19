@@ -86,8 +86,8 @@ CRM читає дані напряму з MySQL-баз OpenCart. Вимога з
 
 Не записувати секрети у Markdown, Git або `.env.example`.
 
-- Hetzner DNS API лежить у macOS Keychain: service `codex.hetzner.dns`, account `hydrophob-dns`.
-- SSH recovery лежить у macOS Keychain: service `codex.ssh.hydrophob-cloudpanel`, account `root`.
+- Hetzner DNS API лежить у macOS Keychain: service `ncg.hetzner.dns`, account `hydrophob-dns`.
+- SSH recovery лежить у macOS Keychain: service `ncg.ssh.hetzner`, account `root`.
 - Сервер CloudPanel: `46.224.100.254`.
 
 Усі запити до OpenCart на першому етапі мають бути read-only. Не показувати в UI назви користувачів БД, паролі, повні шляхи конфігурації або тексти помилок підключення.

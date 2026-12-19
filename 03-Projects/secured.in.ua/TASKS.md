@@ -3,12 +3,12 @@
 - [x] 2026-09-15: html.secured.in.ua DNS/CloudPanel/SSL and local html worktree.
 - [x] 2026-09-15: Port Lovable to sectional PHP in main (19 pages), CSS/photos, deployment.
 - [x] 2026-09-15: Create and push orphan openCart; install fresh CMS on new.secured.in.ua with isolated database, SSL, maintenance, noindex and deployment script; verify admin login.
-- [ ] Next: integrate the main-branch layout into an OpenCart theme. Preserve the legacy main-domain store until a separate launch instruction.
+- [x] Next: integrate the main-branch layout into an OpenCart theme (зроблено 2026-09-29…10-02, магазин на основному домені).
 - [x] 2026-09-29 Каталог у нову БД new.secured.in.ua (167 товарів + фото, мови, мета, інфо-сторінки)
 - [x] 2026-09-29 Тема `secured` на new.secured.in.ua: сторінки, кошик, односторінковий чекаут, доставка delivery, блог (6 статей), ЧПУ (75 слагів) — активовано, maintenance лишається
 - [x] 2026-09-29 Модулі головної secured_hero/hits/advantages/cta — на проді, посів виконано
 - [x] 2026-09-29 Обв'язка запуску (мовні префікси, sitemap+hreflang, canonical, og, шрифти, webp, Brevo) — задеплоєно на oc.secured.in.ua
-- [ ] Відкриття: зняти maintenance і noindex, `robots-live.txt` → `robots.txt` — ТІЛЬКИ за командою
+- [x] Відкриття: maintenance і noindex знято, бойовий robots.txt (2026-10-02)
 - [x] 2026-09-29 `new.secured.in.ua` знесено (БД перенесено в securedoc під oc; сайт, DNS, Brevo прибрано)
 - [x] 2026-09-29 Виправлено на проді: fallback товарів у статті (`getLatestProducts`), зайвий текст помилки на forgot-password, англ. заголовки compare/manufacturers/forgotten (коміт 72bf91c)
 - [x] 2026-09-29 11 інфо-сторінок з верстки трьома мовами + слаги (info_pages.sql)
@@ -28,8 +28,8 @@
 - [x] 2026-09-30 Переклад вітрини uk/ru — файлів без перекладу 0 (290f542)
 - [x] 2026-09-30 `config_maintenance=0` (режим розробки вимкнено за командою)
 - [x] 2026-09-30 Попап входу/реєстрації з OTP замість сторінок login/register — задеплоєно (3b63cbb, b4505f5), auth_popup.sql виконано, E2E пройдено
-- [ ] Запуск: `config_noindex=0` + `robots-live.txt` → `robots.txt` (після попапа й фінальної перевірки) — за командою
-- [ ] Косметика SEO: 38 товарних meta_title > 60 символів, 1 порожній meta_description; `robots-live.txt` Sitemap вказує на secured.in.ua
+- [x] 2026-10-02 Запуск: `config_noindex=0` + бойовий robots.txt (товари — noindex,follow до `config_index_products=1`, з 2026-12-13)
+- [ ] Косметика SEO: 38 товарних meta_title > 60 символів, 1 порожній meta_description
 - [x] 2026-09-30 Маски телефонів з вибором країни на всіх формах + нормалізація/валідація на бекенді (f1b68cd)
 - [x] 2026-09-30 «Купити в один клік» — попап, лист менеджеру, антиспам (2b4ac9c, quick_order.sql виконано)
 - [x] 2026-09-30 AJAX-пошук у шапці з підказками (6c036ca), перевірено живими запитами
@@ -39,8 +39,18 @@
 - [x] 2026-09-30 Обране/порівняння лише для авторизованих — гостю попап входу
 - [x] 2026-09-30 Оновлена сторінка товару з lovable: верстка (46d58e2) і натяжка (82a5ef0)
 - [x] 2026-10-01 Сторінка товару переписана 1:1 по верстці (сітка, галерея, таби, діалог відгуку, схожі моделі, липка панель); таб «Відео» працює на спільному ролику теми
-- [ ] Окреме відео для кожного товару — потрібне поле в БД (зараз спільний ролик теми)
+- [x] 2026-10-03 Окреме відео товару — поле `oc_product.video` (mp4/YouTube); ролики самі ще не заведені
 - [x] 2026-10-01 Звірка 14 сторінок із версткою — розмітка збігається, класів без CSS нема
 - [x] 2026-10-01 Аудит беку модулів: поля/збереження/переклади; виправлено підписи зон доставки, керування WebP, email заявок (1b3b35c)
-- [ ] Наповнити: акції (oc_product_special з 11 товарів зі старою ціною), виробники (бренд з характеристик, Wei Shi тощо), описи 10 категорій ×3 мови — ЧЕКАЄ КОМАНДИ (SQL)
+- [x] 2026-10-02 Наповнено: акції (11), бренди Wei Shi/Ultrasonic, описи 10 категорій ×3 мови (content_fill.sql)
 - [x] 2026-10-01 Другий прохід по беку (зручність): відео в медіатеці, пікери шляхів, репітер плейлиста вітального екрана, нумерація id у репітерах (5594cb7)
+- [x] 2026-10-03 Чекаут з підказками НП/Meest, відгуки лише після входу, «Важливо знати»
+- [x] 2026-12-13 Фіди Google/агрегаторів + крон, GA4 тестовий режим, GSC
+- [x] 2026-12-16 Велком — шокер-ліхтарик (Veo)
+- [ ] Контакти: графік роботи й адреса («Уточнюється») — чекаю дані
+- [ ] Курси USD/EUR орієнтовні — уточнити
+- [ ] Відкрити індексацію товарів (`config_index_products=1`) — за командою
+- [ ] Google: Merchant-акаунт нема; Ads-кампанія на паузі (шокери = Dangerous products, рекламувати лише відлякувачі)
+- [ ] WayForPay: merchant не заданий → онлайн-оплати в чекауті нема
+- [ ] Пароль нової адмінки відсутній в ACCESS-NCG (oc-admin.sh secured не логіниться)
+
