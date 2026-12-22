@@ -749,3 +749,10 @@ Noindex НЕ знімати, поки не пройдено ВСЕ: (1) ауди
 - Профіль: підписка в правій колонці (col-lg-4).
 - Вхід через Google: модуль досі НЕ встановлено — власник сказав «пізніше, ще доопрацювати».
 - Локальний Apache MAMP віддає 403 «unable to read htaccess» (доступ до SSD) — тестував через `php -S` з `-d mysqli.default_socket=/Applications/MAMP/tmp/mysql/mysql.sock`.
+
+## 2026-12-22 — 5 статей-порад з інформаційних запитів Ads (id 33–37, на проді)
+- Джерело тем: вкладка «минус— Широкое» звіту пошукових запитів (39) → кластери (`materials/.../ads/statti-z-minus-sliv-2026-12-22.xlsx`). Інфо-запити в Ads конвертують ~2% проти ~7% товарних → у рекламі мінус, під SEO/AI Overviews — статті.
+- Опубліковано (information, sort 120–124, uk+ru, seo_url лише uk): 33 `yak-pochystyty-zamshu-nubuk-i-uggi`, 34 `shcho-robyty-shchob-ne-potily-vikna-v-mashyni`, 35 `yak-praty-pukhovyk-v-pralnii-mashyni`, 36 `chystka-krosivok-i-biloi-pidoshvy`, 37 `yak-vidbilyty-i-vidnovyty-plastyk-v-avto` (заголовок скорочено: поле title ≤64 символи!).
+- Процес: бриф + дані товарів (`seo/statti-2026-12-22/`) → 5 агентів Opus через API (headless claude -p) → рев'ю Gemini у Chrome (файл-вкладення через file_upload зі scratchpad; `gemini-answers/statti-review-2026-12-22.md`) → правки агентами → перевірка URL/FAQ/таблиць скриптом → INSERT.
+- Після публікації: скинуто кеш guides.map2 / sitemap pages.xml / seo; правила перелінковки в `autolink.php` (06c2ac1); sitemap.xml і pages.xml перепідтверджено через GSC API; у `seo/indexing/queue.tsv` статті як 89.1–89.5 (першими pending).
+- Хаб /porady сортує за sort_order зростанням → нові на 2–3 сторінці (рішення про «нові першими» — за власником).
