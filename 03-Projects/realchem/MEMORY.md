@@ -1,5 +1,11 @@
 # realchem — MEMORY
 
+## 2026-12-30 — лінійка Real Chem Wash (коміт 96e6837)
+- Матеріали від клієнта (fex «Визуализация.rar») → materials: оригінали `all/2026-12-30 Визуализация Wash (fex)/`, по товарах `structured/product-images/wash-*`, тексти `structured/texts/descriptions/real-chem-wash.md` (White/Baby від клієнта, Black/Color/Professional — з етикеток на візуалізаціях).
+- БД прод (бекап backups/…/backup-db-*-before-wash-products.sql; таблиці MyISAM — відкат лише з дампу): розділ «Гелі для прання» id 59 (`category-wash` / ru `kategoriya-geli-dlya-stirki`, Google 2754 Laundry Detergent), товари 50–54 `wash-{white-care-pro,baby-care-pro,black-care-pro,color-care-pro,professional}` (ru — `gel-dlya-stirki-*`, `universalnyy-gel-dlya-stirki`), 400 грн, qty 100, атрибути 12–16/22–24, uk/ru (+en=uk). Фото — `image/catalog/products/wash-*/main.webp` (1200², без додаткових).
+- Код: підписи фільтра магазину — статичний масив `catalog_categories` у мовних файлах product/category (новий розділ треба дописувати туди); specs-регекс парсера опису + «Переваги»/ru-заголовки; квадратне фото на кольоровому тлі на сторінці товару → object-contain (`gallery_main_contain`), решта — cover. Фід 11 товарів, IndexNow 14 URL, llms.txt оновлено.
+- OAuth Google (realchem і brosse) — invalid_grant 2026-12-30: застосунки в Testing, refresh живе 7 днів. Перевидати доступ і перевести застосунки в Production.
+
 ## 2026-12-13 (4) — SEO-добивка, AI-пошук, запуск Merchant/індексації (коміти 35825f4, 0f76aaa)
 - SEO: meta головної по мовах — `config_meta_i18n` (JSON {code:{title,description}}, поля в Налаштування → Загальне для не-дефолтних мов); з sitemap прибрано information/sitemap і product/manufacturer. БД: ru-мета головної, meta_description гелю (≤160) і політики (127–128), бекап backups/…/backup-db-*-seo-texts.json.
 - AI-пошук як autochemicals: `llms.txt` у корені (опис, факти доставки/оплати/повернення, каталог, товари, блог, без телефону/адреси), robots закриває лише GPTBot/CCBot/Bytespider (AI-пошук іде під `*`; серверний ncg-guard пускає OAI-SearchBot/ChatGPT-User/Perplexity лише з офіційних IP), IndexNow-ключ `9ce7264a4011d1d8eb4b7a29df9953ef.txt`, подано 63 URL (202). Schema Product + mpn/gtin (як у фіді).
