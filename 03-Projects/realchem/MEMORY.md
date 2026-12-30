@@ -1,5 +1,9 @@
 # realchem — MEMORY
 
+## 2026-12-30 (2) — умови = чекаут, адреса
+- БД (бекап backups/…/backup-db-*-terms-address.sql): «Умови» (information 8, L1–3) — оплата лише накладений платіж, доставка лише НП (відділення/поштомат, безкоштовно від 2000), адреса «02000, м. Київ, вул. Якова Гніздовського, 15»; FAQ module 40 item 8 (uk/en/ru); `config_address` і `config_rc_address` {2,3} → Гніздовського, 15 (з них — шапка/контакти/schema). Пирогівський і Шевченка більше ніде нема.
+- Заявка на Basic Ads API: оновлений design doc `materials/…/realchem.com.ua/google/realchem-ads-api-design-basic.pdf` (старий .doc/.rtf помилково писав «car care»). Подати через Chrome (API Center MCC 408-259-0388) — плагін відвалився, не подано.
+
 ## 2026-12-30 — лінійка Real Chem Wash (коміт 96e6837)
 - Матеріали від клієнта (fex «Визуализация.rar») → materials: оригінали `all/2026-12-30 Визуализация Wash (fex)/`, по товарах `structured/product-images/wash-*`, тексти `structured/texts/descriptions/real-chem-wash.md` (White/Baby від клієнта, Black/Color/Professional — з етикеток на візуалізаціях).
 - БД прод (бекап backups/…/backup-db-*-before-wash-products.sql; таблиці MyISAM — відкат лише з дампу): розділ «Гелі для прання» id 59 (`category-wash` / ru `kategoriya-geli-dlya-stirki`, Google 2754 Laundry Detergent), товари 50–54 `wash-{white-care-pro,baby-care-pro,black-care-pro,color-care-pro,professional}` (ru — `gel-dlya-stirki-*`, `universalnyy-gel-dlya-stirki`), 400 грн, qty 100, атрибути 12–16/22–24, uk/ru (+en=uk). Фото — `image/catalog/products/wash-*/main.webp` (1200², без додаткових).

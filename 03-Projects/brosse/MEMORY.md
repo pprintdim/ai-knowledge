@@ -1,5 +1,9 @@
 # brosse — стан
 
+## 2026-12-30 — умови = чекаут, адреса
+- БД (бекап backups/…/brosse.com.ua/backup-db-*-terms-address.sql): «Доставка і оплата» (info 6, uk/ru/en) — прибрано блоки «Самовивіз» і «Банківський переказ», мета без самовивозу; «Публічна оферта» (info 5) — лише накладений платіж і НП, адреса «02000, … Гніздовського, 15» (було 02094 … 15-Д); FAQ головної (`module_home_faq_content` item 8, 3 мови); `brosse_address` → 02000 … 15. «Обмін і повернення» не чіпали (повернення коштів на рахунок — коректно).
+- Design doc для Basic Ads API: `materials/…/care/brosse.com.ua/google/brosse-ads-api-design-basic.pdf` (MCC 990-404-1817). OAuth brosse теж invalid_grant з 2026-12-30.
+
 ## 2026-12-13 (3) — AI-пошук, запуск Merchant/індексації (коміт 4273f1f)
 - `llms.txt` у корені, IndexNow-ключ `59d7fcfc91fd3c292021c062f31ccd18.txt` (подано 29 URL, 202). robots.txt закомічено бойовою версією (= robots-live.txt): блок «пускаємо всіх AI» прибрано — він ще й знімав для GPTBot/ClaudeBot заборони кошика/акаунта; тепер закриті лише GPTBot/CCBot/Bytespider, AI-пошук іде під `*`.
 - Merchant 5932635215: free-listings ENABLED, 6 товарів «Pending initial review», issues нема. GSC: sitemap перенадіслано 12-13 (8 warnings від старих обходів).
