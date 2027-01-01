@@ -30,6 +30,13 @@
 - [ ] Дублі description у ще 2–3 пар товарів. GPTBot отримує 429 від Hostinger (hPanel).
 - **Правило мов (2027-01-01):** нові переклади на прод лише EN, BG, RU, DE, ES. PL, LT, CS, HU, SK, RO замовник не затвердив: на прод нічого нового, наявне лишається як є.
 - [x] 2027-01-01: мініатюри товару без стрілок, cover (463eeeb). СН-1: габарити 1100×1100×800, 0,4 кВт, 90 кг (en,bg,ru,de,es), відкат `vidkat-sn1-20270101.json`. MP-1500 2,3 кВт (220 В) — вірно за таблицею виробника.
-- [ ] intapack.com SEO: robots → карта intagrotech.com; нема h1 на внутрішніх; title «Головна»/«Архіви»; lang="ua"; нема llms.txt; canonical головної без слеша. План погодити.
+- [x] (закрито 2027-01-01, прод на новій темі) intapack.com SEO: robots → карта intagrotech.com; нема h1 на внутрішніх; title «Головна»/«Архіви»; lang="ua"; нема llms.txt; canonical головної без слеша. План погодити.
 - [ ] Фото: 42 товари мають 1 фото, 12 — по 2. Джерела: галереї inta-pack.ru (items 60,62,63,106,299,300), кадри з власних відео YouTube. На intapack.com нових нема.
 - [ ] Клієнту: AF-11 (дозатор), ОТ-1, ЗТ-1, ЗТШ-1 (дані сайтів різні).
+
+## 2027-01-01 (вечір), прод eu 059b17a, com dda2ff9
+- [x] intapack.com переведено на нову тему (гілка `nova-tema`, worktree `.nova` → `main` → `git deploy`). Відкат бази: `backups/.../intapack.com/vidkat-prod-20270101.json`, дамп і файли `*-20270101191245*`. Вимкнено, не видалено 6 плагінів (Yoast, nextgen-gallery, mobile-menu, show-current-template, post-duplicator, wp-file-manager-pro).
+- [x] hreflang у `/sitemap.xml` обох; robots.txt com віддає WP; перелінковка `inc/links.php` на весь `<main>` + `template-parts/more-cats.php`; description з lead-текстів, збережені обрізки на «...» ігноруються.
+- [ ] Чекає «ок» (база com): переклад ~12 товарів без назв/текстів ru/en/de/pl; дублі H-1, SMS, молотковий млин, CAT-IZM-6P.
+- [ ] Дубль опису/назви eu: SHD-3-450 (hu показує 1000U).
+- [ ] Реклама: рекламний пункт у згоді, ключові події GA4, Google Ads Search; Merchant – лише після цін.
