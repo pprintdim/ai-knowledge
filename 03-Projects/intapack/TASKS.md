@@ -58,3 +58,9 @@
 - [x] Боти через hCDN (перевірка за User-Agent): Googlebot, bingbot, OAI-SearchBot, ClaudeBot, meta-externalagent — 200 на обох; GPTBot — то 200, то 429 від CDN (на .com бачив обидва, на .eu лише 429), схоже на ліміт частоти. API Hostinger вміє лише cdn enable/disable/purge/status, правил для ботів нема.
 - Домени: реєстратор Registrar.eu (Openprovider), у портфелі Hostinger їх НЕМА; DNS-зони й пошта (MX) у Hostinger. intapack.com до 2028-01-28. Для Cloudflare треба міняти NS у продавця доменів, перенести MX/SPF/DKIM і вимкнути hCDN.
 - Кластери: `materials/…/intapack.com/KLASTERY-KONKURENTY-2027-01-02.md`, доповнення в файлі eu.
+
+## 2027-01-02 (день): на проді, eu 49e329a, com ee0a0e4
+- [x] VideoObject + відео в sitemap, hasVariant, порівняння моделей, IndexNow (200 на обох), title ≤60, плитки категорій з фото, «Ви переглядали» (`inc/seen.php`, лише зі згодою).
+- [ ] Чистка бази обох сайтів: список показано, чекає «ок» (разом із кешем .eu і перекладами 10 товарів .com). На .com галерея ngg id 3 стоїть шорткодом у 362 і 2829 – фото перенести в поле товару до видалення таблиць ngg.
+- [ ] .com: назви 666 (en, de) і 1143 (uk, en, de) – машинне сміття («ASSISTANT RINK…»), виправити в базі.
+- Локалка після ребуту: команда mysqld у MEMORY.md, далі `apachectl start`.
