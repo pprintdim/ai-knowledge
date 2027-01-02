@@ -37,7 +37,7 @@
 ## 2027-01-01 (вечір), прод eu 059b17a, com dda2ff9
 - [x] intapack.com переведено на нову тему (гілка `nova-tema`, worktree `.nova` → `main` → `git deploy`). Відкат бази: `backups/.../intapack.com/vidkat-prod-20270101.json`, дамп і файли `*-20270101191245*`. Вимкнено, не видалено 6 плагінів (Yoast, nextgen-gallery, mobile-menu, show-current-template, post-duplicator, wp-file-manager-pro).
 - [x] hreflang у `/sitemap.xml` обох; robots.txt com віддає WP; перелінковка `inc/links.php` на весь `<main>` + `template-parts/more-cats.php`; description з lead-текстів, збережені обрізки на «...» ігноруються.
-- [ ] Чекає «ок» (база com): переклад ~12 товарів без назв/текстів ru/en/de/pl; дублі H-1, SMS, молотковий млин, CAT-IZM-6P.
+- [ ] Чекає «ок» (база com): переклади 10 товарів готові — `materials/…/bazy/pereklady-com.php` + `.json`, dry пройшов, тексти на проді = локальним.
 - [ ] Дубль опису/назви eu: SHD-3-450 (hu показує 1000U).
 - [ ] Реклама: рекламний пункт у згоді, ключові події GA4, Google Ads Search; Merchant – лише після цін.
 
@@ -45,15 +45,16 @@
 - [x] PageSpeed (мобільний Lighthouse, прод): усі 12 заміряних сторінок обох сайтів 98–100, доступність/best/SEO 100. На головній .eu ролик для телефонів — `img/home/hero-m.mp4` (3,1 МБ замість 18,5); підставляється лише для `video-background-header.mp4`.
 - [x] Мобільна кнопка зв'язку: кругла слухавка (`.callbar--icon`, footer.php); .com дзвонить, .eu відкриває вибір офісу. У товарі лишилась «Запитати ціну».
 - [x] .com: блок двох напрямів на головній — на проді.
-- [ ] .com: копії товарів (ті самі цифри): 362→2829 млин, 372→2598 SMS, 1946→2325 H-1 — зняти з публікації + 301, чекає «ок». Котки 705 (Ø470) і 693 (Ø426/680, 2300 кг) різні — дописати діаметр у назву.
-- [ ] .eu: прибрати виняток `/$` у LiteSpeed cache-exc (`wpm_use_redirect` = no, як і на .com, де кеш працює) — чекає «ок».
+- [x] .com: копії товарів закриті кодом (`intapack_site_twins()`, 301). Котки 705 (Ø470) і 693 (Ø426/680, 2300 кг) різні — дописати діаметр у назву.
+- [ ] .eu: виняток `/$` у LiteSpeed cache-exc вимикає кеш УСЬОМУ сайту (TTFB 0,8–1,8 с проти 0,28 с на .com) — прибрати, чекає «ок» (база).
 
 ## 2027-01-02 (вечір): усе на проді, eu 88a80c1, com dffbdc4
 - [x] Код і бази викладено (`variants-db.php`, `fix543.php`, `rollers-db.php`; повторний dry = 0 змін). Бекапи `backup-db-20270102131542.sql.gz`, відкати `undo-20270102/` у теках backups обох сайтів.
 - [x] SVG-спрайт `img/icons.svg` (`intapack_icon()`), перемикач сайтів іконками, `.hd-sets` для валюти й мови, довші описи категорій (`texts/category-more-*.php`), robots.txt з групою AI-пошуковців, llms.txt, сторінки авторів 301.
 - [x] Ціни, `offers` у Product і перемикач валют на проді ВИМКНЕНІ одним фільтром `intapack_show_prices` (false). На локалці вмикає `mu-plugins/local-prices.php` (на сервер не заливати).
 - [ ] Коли погодять ціни (лише пряма команда): `materials/…/prices/import.py dry` → `write`, дані в базу прода, увімкнути фільтр.
-- [ ] validator.schema.org для товару з `offers`: 429 Too Many Requests, повторити.
+- [x] validator.schema.org: товар .eu з `offers` — 0 помилок, 0 попереджень. Сервіс відбиває часті запити (429): по одному, з паузою понад хвилину.
+- [x] Картки товарів у розмітці (eu 1f8e2e6, com 830a025): `intapack_seo_list()` у `inc/seo.php` — Product у категоріях, «Схожих» і «Готових лініях»; категорії на головних — ItemList. Ціна тим самим прапорцем. Перевірка: 352 сторінки прода, кількість карток збігається.
 - [x] Боти через hCDN (перевірка за User-Agent): Googlebot, bingbot, OAI-SearchBot, ClaudeBot, meta-externalagent — 200 на обох; GPTBot — то 200, то 429 від CDN (на .com бачив обидва, на .eu лише 429), схоже на ліміт частоти. API Hostinger вміє лише cdn enable/disable/purge/status, правил для ботів нема.
 - Домени: реєстратор Registrar.eu (Openprovider), у портфелі Hostinger їх НЕМА; DNS-зони й пошта (MX) у Hostinger. intapack.com до 2028-01-28. Для Cloudflare треба міняти NS у продавця доменів, перенести MX/SPF/DKIM і вимкнути hCDN.
 - Кластери: `materials/…/intapack.com/KLASTERY-KONKURENTY-2027-01-02.md`, доповнення в файлі eu.
