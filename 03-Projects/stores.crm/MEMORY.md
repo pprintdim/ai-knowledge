@@ -272,3 +272,12 @@
 - Кодування листів: GmailText не перекодовує тіло, яке вже UTF-8 (1b15891); раніше збережені биті листи ще в БД — перечитати з Gmail після «ок».
 - Модуль «Сайти-партнери» (`partner_sites`) залитий на 8 сайтів ВИМКНЕНИМ; шокери не повʼязуємо — різні власники.
 - Noimage (2027-01-01): файл `image/noimage-3.png`; `model/tool/image.php` сам підміняє `placeholder.png`/`no_image.png` на нього. Нова картинка = новий номер файлу (кеш браузера й Cloudflare до 10 років), і в CSS-правилі `img[src*="noimage-3"]` теж. Autochemicals/Carshop — ще й копії в `storage/modification`.
+
+## 2027-01-02 — GEO (видимість у ChatGPT/Perplexity/Gemini/Claude) і чатбот
+- `llms.txt` є на всіх сайтах групи й шокерах (7 нових: hydrophob.net.ua/.com.ua/.ua, secured, shoker, shokeru, shokstore); autochemicals і carshop веде сесія autochemicals. Факти — лише зі сторінок сайтів; змінились умови доставки/оплати → правити й `llms.txt`.
+- `robots.txt`: AI-пошук іде за загальними правилами, закриті GPTBot, CCBot, Bytespider (як і nginx-захист). Окремих груп `Allow: /` для AI-ботів не повертати — вони скасовують Disallow для цих ботів.
+- hydrophob.net/.ua, realchem: ContactPage/AboutPage у `common/schema.php`.
+- secured: `/fake /repair /terms /instruction` ходили 301 самі на себе (`startup/legacy_urls.php`, слаг = слаг) — виправлено.
+- shokeru: `/payment-delivery` («Рыбатекст») → 301 на чинну «Оплата і доставка», з карти прибрано.
+- Чатбот autochemicals: режим `on` (кнопка всім) з 2027-01-02 на прохання власника; був `form`.
+- Відкрите: облік AI-заходів у CRM, гарантія 12 чи 24 міс. на шокерах, ФОП-реквізити на hydrophob.net.ua/delivery, gmail на hydrophob.ua/dostavka-ta-oplata.

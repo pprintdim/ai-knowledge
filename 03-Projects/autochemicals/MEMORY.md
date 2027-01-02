@@ -827,7 +827,7 @@ Noindex НЕ знімати, поки не пройдено ВСЕ: (1) ауди
 - **Чипи розділів на товарі** («Схожі розділи», погоджено з Gemini): після «Інші товари бренду», перед «Ви також переглядали» (нема — перед FAQ). Вставка в `product.twig` ріже `content_bottom` за розміткою `id="oc-viewed"` / `oc-faq-section` — при зміні цих секцій перевірити. На телефоні один рядок зі скролом.
 - **Фото і описи записано в прод** («ок» 02.01): 4 фото + коробка рулону для зразка Fireball 12580 (з приміткою в описі), 50 описів batch-03 (uk), IndexNow 55. Бекап `backup-desc-batch03-foto-20270102.json`. ADS 77 не зачеплено (перетин 0).
 - **Cloudflare**: правило фільтрів пропускає відвідувачів із cookie OCSESSID; бекап `backup-cloudflare-rules-20270102.json`.
-- **GEO** (06c0dc3; carshop 7991e15): AboutPage/ContactPage/BreadcrumbList на інфосторінках, llms.txt «AutoChemicals». llms.txt carshop — чернетка в materials/…/carshop.net.ua/seo/llms-chernetka.txt, чекає «ок». Загальну GEO-задачу веде сесія stores.crm.
+- **GEO** (06c0dc3; carshop 7991e15): AboutPage/ContactPage/BreadcrumbList на інфосторінках, llms.txt «AutoChemicals». llms.txt carshop викладено 02.01. Загальну GEO-задачу веде сесія stores.crm.
 - **Агенція 139**: ліміт акаунта 17 916,67 грн вичерпано 01.01 близько 18:00–19:00, усі 6 кампаній SUSPENDED.
 - **Clarity**: rage/dead/excessive завжди 0 (і на 3 495 сесіях) — цим нулям не вірити; решта показників збирається.
 - **Ads 277**: кампанія 24634522925 увімкнена 02.01, 375 грн/день, до 04.01 23:59.
