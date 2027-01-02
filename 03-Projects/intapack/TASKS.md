@@ -44,6 +44,15 @@
 ## 2027-01-02
 - [x] PageSpeed (мобільний Lighthouse, прод): усі 12 заміряних сторінок обох сайтів 98–100, доступність/best/SEO 100. На головній .eu ролик для телефонів — `img/home/hero-m.mp4` (3,1 МБ замість 18,5); підставляється лише для `video-background-header.mp4`.
 - [x] Мобільна кнопка зв'язку: кругла слухавка (`.callbar--icon`, footer.php); .com дзвонить, .eu відкриває вибір офісу. У товарі лишилась «Запитати ціну».
-- [ ] .com: блок двох напрямів `template-parts/home-ways.php` — НЕ закомічено, лежить у worktree `.nova`, чекає «ок».
+- [x] .com: блок двох напрямів на головній — на проді.
 - [ ] .com: копії товарів (ті самі цифри): 362→2829 млин, 372→2598 SMS, 1946→2325 H-1 — зняти з публікації + 301, чекає «ок». Котки 705 (Ø470) і 693 (Ø426/680, 2300 кг) різні — дописати діаметр у назву.
 - [ ] .eu: прибрати виняток `/$` у LiteSpeed cache-exc (`wpm_use_redirect` = no, як і на .com, де кеш працює) — чекає «ок».
+
+## 2027-01-02 (вечір): усе на проді, eu 88a80c1, com dffbdc4
+- [x] Код і бази викладено (`variants-db.php`, `fix543.php`, `rollers-db.php`; повторний dry = 0 змін). Бекапи `backup-db-20270102131542.sql.gz`, відкати `undo-20270102/` у теках backups обох сайтів.
+- [x] SVG-спрайт `img/icons.svg` (`intapack_icon()`), перемикач сайтів іконками, `.hd-sets` для валюти й мови, довші описи категорій (`texts/category-more-*.php`), robots.txt з групою AI-пошуковців, llms.txt, сторінки авторів 301.
+- [x] Ціни, `offers` у Product і перемикач валют на проді ВИМКНЕНІ одним фільтром `intapack_show_prices` (false). На локалці вмикає `mu-plugins/local-prices.php` (на сервер не заливати).
+- [ ] Коли погодять ціни (лише пряма команда): `materials/…/prices/import.py dry` → `write`, дані в базу прода, увімкнути фільтр.
+- [ ] validator.schema.org для товару з `offers`: 429 Too Many Requests, повторити.
+- [ ] hPanel, CDN intapack.eu: GPTBot і meta-externalagent отримують 429 — дозволити; переконатись, що справжні Googlebot/Bingbot проходять. Входить користувач.
+- Кластери: `materials/…/intapack.com/KLASTERY-KONKURENTY-2027-01-02.md`, доповнення в файлі eu.
