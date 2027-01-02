@@ -54,5 +54,6 @@
 - [x] Ціни, `offers` у Product і перемикач валют на проді ВИМКНЕНІ одним фільтром `intapack_show_prices` (false). На локалці вмикає `mu-plugins/local-prices.php` (на сервер не заливати).
 - [ ] Коли погодять ціни (лише пряма команда): `materials/…/prices/import.py dry` → `write`, дані в базу прода, увімкнути фільтр.
 - [ ] validator.schema.org для товару з `offers`: 429 Too Many Requests, повторити.
-- [ ] hPanel, CDN intapack.eu: GPTBot і meta-externalagent отримують 429 — дозволити; переконатись, що справжні Googlebot/Bingbot проходять. Входить користувач.
+- [x] Боти через hCDN (перевірка за User-Agent): Googlebot, bingbot, OAI-SearchBot, ClaudeBot, meta-externalagent — 200 на обох; GPTBot — 429 від CDN на обох. API Hostinger вміє лише cdn enable/disable/purge/status, правил для ботів нема.
+- Домени: реєстратор Registrar.eu (Openprovider), у портфелі Hostinger їх НЕМА; DNS-зони й пошта (MX) у Hostinger. intapack.com до 2028-01-28. Для Cloudflare треба міняти NS у продавця доменів, перенести MX/SPF/DKIM і вимкнути hCDN.
 - Кластери: `materials/…/intapack.com/KLASTERY-KONKURENTY-2027-01-02.md`, доповнення в файлі eu.
