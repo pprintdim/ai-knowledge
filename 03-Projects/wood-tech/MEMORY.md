@@ -39,3 +39,24 @@ Elementor = рівно 4 сторінки на мову (Home, About us, Equipme
 - Старе посилання на головних /product/brashirovalnyj-stanok-sd-1/ замінено на переклад товару brushing-machine-sd-1 у кожній мові (en-головна досі має старе — не чіпав).
 - Інструмент: Elementor-правка через $e.run('document/elements/settings') + 'document/save/update'; save перезаписує post_title з документа — перевіряти заголовок після.
 - Блог-пости не перекладені.
+
+## 2026-12-30 — відео-банер і SSH
+- SSH є: той самий Hostinger-акаунт, що intapack (див. [[intapack]]): корінь `~/domains/wood-tech.eu/public_html`, поруч `woodtech.com.ua`.
+- Банер на головних усіх мов = Elementor-фон `https://wood-tech.eu/woodtech.mp4`; файлу не було (404), скопійовано з woodtech.com.ua на сервері. Перевірено: грає.
+- Адмінка: `/wp-admin/` без сесії віддає not_found (прихований вхід).
+
+## 2026-12-31 — офіси з intapack.eu на Contacts
+- Блок 4 офісів додано файлом, не в БД: `wp-content/mu-plugins/woodtech-offices.php` + `woodtech-offices/{lang}.html`, прапорці там само. Дописується в кінець сторінок-перекладів post 2872 (15 мов). Тексти правити в цих HTML; прибрати = видалити файл і теку.
+- Знімок із intapack.eu (не синхронізується): змінились контакти там — оновити тут. it/sr/sq/uk перекладені вручну.
+
+## 2027-01-02 — футер і план міграції
+- У `mu-plugins/woodtech-offices.php` другий хук `kadence_footer`: офіси + пошта + FB/Insta/YouTube intapack над футером (усі мови). Контакти woodtech лишені. Після зміни теми з Kadence цей блок зникне — перенести в тему.
+- План переїзду на тему як в intapack (не виконувати без команди): `materials/other/clients/wood-tech.eu/PLAN-migration-2027-01-02.md`. Рекомендовано варіант Б (нова тема, Polylang і товари лишаються).
+
+## 2027-01-02 — локалка для зняття з Elementor (варіант В)
+- Рішення користувача: **варіант В** (тільки прибрати Elementor; Kadence, Woo, Polylang лишаються). Міграція — **лише на локалці**, на прод без команди нічого. Правки по контактах — на проді (зроблені).
+- Локалка: `/Volumes/Projects/MAMP/htdocs/other/clients/wood-tech.eu` → http://localhost:8898/ (vhost у MAMP, блок `wood-tech begin/end`, PHP 7.4 fcgi `php74-intapack`). База `wood_tech` в окремому MySQL intapack (порт 8899, сокет `/tmp/mysql-intapack.sock`; запуск після ребуту — команда в нотатках [[intapack]]). Доступи — ACCESS-OTHER.md `woodtech_local_*`; вхід в адмінку — `/wp-login.php`, логін і пароль ті самі, що на проді.
+- wp-cli: `/Applications/MAMP/bin/php/php7.4.33/bin/php -d error_reporting=0 /opt/homebrew/bin/wp …` з кореня сайту.
+- Лише локальні файли, на сервер НЕ заливати: `wp-config.php`, `.htaccess`, `wp-content/mu-plugins/local-no-mail.php` (пошта, GA, relocate Redirection, geoip, підміна домену).
+- Знімок: файли й дамп 2027-01-02 (`backups/other/clients/wood-tech.eu/backup-db-20270102115145.sql.gz`, поруч `htaccess-prod-*`). Git у локальній теці ще не заведено.
+- Увага: батьківська тема `themes/kadence` змінена вручну (`header.php` — geoip і перемикання мови, `footer.php` — скрипти галереї). Оновлення Kadence це зітре; перед правками перенести в дочірню тему/mu-plugin.

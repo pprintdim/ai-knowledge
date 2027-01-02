@@ -5,7 +5,7 @@ Shared Knowledge Layer (`~/AI-Workspace/knowledge` = repo `pprintdim/ai-knowledg
 
 ## 00-System
 
-- [[ORCHESTRATOR]] — хто що робить: оркестратор / Codex / субагенти; схема repo
+- [[ORCHESTRATOR]] — хто що робить: оркестратор / субагенти; схема repo
 - [[WORKFLOW]] — порядок задачі: repo → память → targeted search → код; пріоритет істини
 - [[WORKSPACE]] — GitHub=truth, mirrors/worktrees, push-first, cleanup, безпека видалення
 - [[MEMORY-RULES]] — harvesting: що у vault, що ні (секрети — ніколи)

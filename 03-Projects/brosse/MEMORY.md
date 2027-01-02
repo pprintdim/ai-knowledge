@@ -1,5 +1,11 @@
 # brosse — стан
 
+## 2026-12-31 — Google Ads API доступ, OAuth у Production
+- Рівень доступу Ads API — у GCP-проєкті OAuth-клієнта (developer token з 2026-09 не діє): Cloud console → `google/ads-apis/overview?project=civil-tube-517411-d9` (номер 870109341593). Зараз **Explorer**; Basic — «Apply for access» там же, бренд верифіковано, ще не подано.
+- 2SV на info.brosse@gmail.com увімкнено (passkey).
+- Google Auth Platform: застосунок «Brosse» у **Production**, бренд верифіковано (лого, домен brosse.com.ua, головна/polityka-konfidentsiynosti/umovy).
+- Refresh token у `secrets/google-brosse-oauth.json` перевидано 2026-12-31 (12/12 скоупів, invalid_grant закрито); у Chrome акаунт — authuser=2.
+
 ## 2026-12-30 — умови = чекаут, адреса
 - БД (бекап backups/…/brosse.com.ua/backup-db-*-terms-address.sql): «Доставка і оплата» (info 6, uk/ru/en) — прибрано блоки «Самовивіз» і «Банківський переказ», мета без самовивозу; «Публічна оферта» (info 5) — лише накладений платіж і НП, адреса «02000, … Гніздовського, 15» (було 02094 … 15-Д); FAQ головної (`module_home_faq_content` item 8, 3 мови); `brosse_address` → 02000 … 15. «Обмін і повернення» не чіпали (повернення коштів на рахунок — коректно).
 - Design doc для Basic Ads API: `materials/…/care/brosse.com.ua/google/brosse-ads-api-design-basic.pdf` (MCC 990-404-1817). OAuth brosse теж invalid_grant з 2026-12-30.

@@ -1,5 +1,11 @@
 # realchem — MEMORY
 
+## 2026-12-31 — Google Ads API доступ, OAuth у Production
+- Модель доступу з 2026-09: developer token більше не діє, рівень доступу — у GCP-проєкті OAuth-клієнта: Cloud console → `google/ads-apis/overview?project=gold-contact-517411-b0` (номер 665771402518). Зараз **Explorer** (2880 оп/день на прод-акаунтах, видано автоматично). Basic — кнопка «Apply for access» там же (бренд уже верифіковано), ще не подано.
+- 2SV на info.realchem@gmail.com увімкнено (passkey) — без нього Cloud console блокується з 26.12.2026.
+- Google Auth Platform: застосунок «RealChem» у **Production**, бренд верифіковано й опубліковано (лого, домен realchem.com.ua, головна/privacy-policy/terms). Чутливих скоупів не заявлено → верифікація data access не потрібна.
+- Refresh token у `secrets/google-realchem-oauth.json` перевидано (12/12 скоупів; invalid_grant закрито) — у Production не протухає за 7 днів. Перевидання: loopback+PKCE на 127.0.0.1, `login_hint` акаунта, `prompt=consent`, у Chrome authuser=4.
+
 ## 2026-12-30 (2) — умови = чекаут, адреса
 - БД (бекап backups/…/backup-db-*-terms-address.sql): «Умови» (information 8, L1–3) — оплата лише накладений платіж, доставка лише НП (відділення/поштомат, безкоштовно від 2000), адреса «02000, м. Київ, вул. Якова Гніздовського, 15»; FAQ module 40 item 8 (uk/en/ru); `config_address` і `config_rc_address` {2,3} → Гніздовського, 15 (з них — шапка/контакти/schema). Пирогівський і Шевченка більше ніде нема.
 - Заявка на Basic Ads API: оновлений design doc `materials/…/realchem.com.ua/google/realchem-ads-api-design-basic.pdf` (старий .doc/.rtf помилково писав «car care»). Подати через Chrome (API Center MCC 408-259-0388) — плагін відвалився, не подано.
